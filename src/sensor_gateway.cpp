@@ -9,16 +9,9 @@
 #include <Wire.h>
 #include <hp_BH1750.h>
 
-// ============ WiFi CONFIG =================
-#define WIFI_SSID     "Phoovich"
-#define WIFI_PASSWORD "***REMOVED***"
-
-// ============ Firebase CONFIG =============
-#define API_KEY        "***REMOVED***"
-#define DATABASE_URL   "https://***REMOVED***/"
-
-#define USER_EMAIL     "***REMOVED***"
-#define USER_PASSWORD  "***REMOVED***"
+// WiFi, Firebase and NETPIE credentials live in include/secrets.h (gitignored).
+// Copy include/secrets.example.h to include/secrets.h and fill it in.
+#include "secrets.h"
 
 FirebaseData fbdo;
 FirebaseAuth auth;
@@ -27,9 +20,9 @@ FirebaseConfig config;
 // ============ NETPIE / MQTT CONFIG =========
 const char* mqtt_server   = "broker.netpie.io";
 const int   mqtt_port     = 1883;
-const char* mqtt_Client   = "***REMOVED***";   // Client ID
-const char* mqtt_username = "***REMOVED***";      // Token
-const char* mqtt_password = "***REMOVED***";     // Secret
+const char* mqtt_Client   = NETPIE_CLIENT_ID;
+const char* mqtt_username = NETPIE_TOKEN;
+const char* mqtt_password = NETPIE_SECRET;
 
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);

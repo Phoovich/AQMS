@@ -2,6 +2,7 @@
 #include <DHT.h>
 #include <WiFi.h>
 #include <PubSubClient.h>
+#include "secrets.h"  // WiFi and NETPIE credentials
 
 // ====================== DHT11 (Task1) ============================
 #define DHTPIN 4
@@ -30,15 +31,15 @@ volatile int   gPhotoValue = 0;
 volatile float gSoundDb = 0.0;
 
 // ====================== WiFi CONFIG ===============================
-const char* ssid     = "Thunzaa";
-const char* password = "***REMOVED***";
+const char* ssid     = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
 // ====================== NETPIE / MQTT CONFIG =====================
 const char* mqtt_server   = "broker.netpie.io";
 const int   mqtt_port     = 1883;
-const char* mqtt_Client   = "***REMOVED***";   // Client ID
-const char* mqtt_username = "***REMOVED***";      // Token
-const char* mqtt_password = "***REMOVED***";     // Secret
+const char* mqtt_Client   = NETPIE_CLIENT_ID;
+const char* mqtt_username = NETPIE_TOKEN;
+const char* mqtt_password = NETPIE_SECRET;
 
 WiFiClient espClient;
 PubSubClient client(espClient);

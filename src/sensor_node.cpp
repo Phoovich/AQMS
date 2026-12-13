@@ -3,6 +3,7 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <DHT.h>
+#include "secrets.h"  // WIFI_SSID, WIFI_PASSWORD
 
 // ----------- DHT11 (KY-015) -----------
 #define DHTPIN 4
@@ -18,8 +19,8 @@ DHT dht(DHTPIN, DHTTYPE);
 bool buzzerOn = false;
 
 // ====== Wi-Fi ======
-const char* ssid     = "Phoovich";
-const char* password = "***REMOVED***";
+const char* ssid     = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
 // ใส่ IP ของ Gateway ตรงนี้ (ดูจาก Serial ของ Gateway)
 String gatewayIP = "172.20.10.3";  // แก้ให้ตรงกับของคุณ
